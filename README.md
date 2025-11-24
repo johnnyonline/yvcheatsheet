@@ -1,0 +1,51 @@
+# yvCheatsheet
+
+## Addresses
+
+- address provider: `0x775F09d6f3c8D2182DFA8bce8628acf51105653c`
+
+## Update strategies in a vault
+
+### Steps:
+1. Chad: `vault.update_debt(0)`/`vault.revoke_strategy()` + `vault.add_strategy()`/`vault.update_max_debt_for_strategy(10b)`
+2. SMS: `debt_allocator.update_debt(0)`/`debt_allocator.removeStrategy()`
+
+### Notes:
+- DOA adds strategies to the debt_allocator automatically if they are in the vault’s queue. that’s why we need to revoke_strategy first
+
+### Code:
+
+Remove strategies from vault (Chad)
+```
+    for strategy in old_strategies:
+        debt = vault.strategies(strategy).dict()["current_debt"]
+        if debt > 0:
+            vault.update_debt(strategy, 0)
+
+        vault.revoke_strategy(strategy)
+```
+
+Add strategies to vault (Chad)
+```
+    for strategy in new_strategies:
+        vault.add_strategy(strategy)
+        vault.update_max_debt_for_strategy(strategy, 10_000_000_000 * 10**18)
+```
+
+Remove strategies from debt_allocator (SMS)
+```
+    for strategy in old_strategies:
+        strategy = safe.contract(strategy)
+        debt = vault.strategies(strategy.address).dict()["current_debt"]
+        if debt > 0:
+            interface.IBaseHealthCheck(strategy.address, owner=safe.account).setDoHealthCheck(False)
+            strategy.report()
+            debt_allocator.update_debt(vault, strategy.address, 0)  # this also calls `vault.process_report(strategy)`
+
+        debt_allocator.removeStrategy(vault, strategy.address)
+```
+
+## Update vault queue
+
+### Steps:
+1. SMS: `vault.set_default_queue(new_queue)`
