@@ -49,3 +49,11 @@ Remove strategies from debt_allocator (SMS)
 
 ### Steps:
 1. SMS: `vault.set_default_queue(new_queue)`
+
+### Notes:
+- Debt can still be added to a strategy that is not in the default queue, but DOA will no do it
+
+## Check why TKS/DOA are not working
+
+### Steps:
+1. Check `debt_allocator.shouldUpdateDebt()`/`commonReportTrigger.strategyReportTrigger()`
