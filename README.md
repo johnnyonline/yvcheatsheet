@@ -57,3 +57,21 @@ Remove strategies from debt_allocator (SMS)
 
 ### Steps:
 1. Check `debt_allocator.shouldUpdateDebt()`/`commonReportTrigger.strategyReportTrigger()`
+
+## Endorse strategy/vault
+
+### Steps:
+1. Call `endorseVault()` on `REGISTRY` from Chad
+
+### Notes:
+- Make sure to use the `MULTI_STRATEGY_TYPE` type for a Vault
+ 
+### Code:
+```
+REGISTRY.endorseVault(
+    "0x629656a04183aFFdE9449158757D36A8a13cd168", # strategy address
+    0, # v3.0.4
+    REGISTRY.SINGLE_STRATEGY_TYPE(), # vault type
+    1754604527 # rough deployment timestamp to help FE
+)
+```
