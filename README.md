@@ -75,3 +75,11 @@ REGISTRY.endorseVault(
     1754604527 # rough deployment timestamp to help FE
 )
 ```
+
+## Move debt
+
+### Steps:
+1. `debt_allocator.update_debt(vault, strategy, amount)`
+
+### Notes:
+- Prefer moving debt through the debt allocator and not directly through the vault bc (1) DA will report before moving and (2) use `maxLoss==1`
