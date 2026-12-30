@@ -114,5 +114,5 @@ SMS, in one batch:
 
 ## Report a bug or an incident
 
-- Bug: core contracts on [Immunefi](https://immunefi.com/bug-bounty/yearnfinance/information/), strategies on [Sherlock](https://audits.sherlock.xyz/bug-bounties/30), the rest as in [SECURITY.md](https://github.com/yearn/yearn-security/blob/master/SECURITY.md).
+- Bug: core contracts on [Immunefi](https://immunefi.com/bug-bounty/yearnfinance/information/), strategies on [Sherlock](https://audits.sherlock.xyz/bug-bounties/30), Flex contracts on [Mantis](https://mantis.inverse.finance/bounties/flex/flex), the rest as in [SECURITY.md](https://github.com/yearn/yearn-security/blob/master/SECURITY.md).
 - Incident: write it up as `YYYY-MM-DD.md` in [yearn-security/disclosures](https://github.com/yearn/yearn-security/tree/master/disclosures), and share that link.
